@@ -1,0 +1,51 @@
+{
+  "file": "data/wavetables.bin",
+  "bytes": 691360,
+  "n_tables": 6,
+  "frames": 32,
+  "levels": 7,
+  "frame_len": 257,
+  "fs": 48000,
+  "fmax": 22000.0,
+  "tables": [
+    {
+      "name": "basic",
+      "source": "built-in",
+      "frames": 32
+    },
+    {
+      "name": "pwm",
+      "source": "built-in",
+      "frames": 32
+    },
+    {
+      "name": "vocal",
+      "source": "built-in",
+      "frames": 32
+    },
+    {
+      "name": "fold",
+      "source": "built-in",
+      "frames": 32
+    },
+    {
+      "name": "pd",
+      "source": "built-in",
+      "frames": 32
+    },
+    {
+      "name": "fm",
+      "source": "built-in",
+      "frames": 32
+    }
+  ],
+  "level_thresholds_q32": [
+    0,
+    15500210,
+    31246455,
+    63500861,
+    131235112,
+    281218097,
+    656175559
+  ]
+}

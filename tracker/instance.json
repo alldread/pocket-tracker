@@ -1,0 +1,21 @@
+{
+    "instance": {
+        "magic": "APF_VER_1",
+        "data_slots": [
+            { "id": 1, "filename": "os.bin" },
+            { "id": 2, "filename": "tracker.ini" },
+            { "id": 3, "filename": "tracker.elf" },
+            { "id": 7, "filename": "bank.ofsf" },
+            { "id": 10, "filename": "tracker_0.sav" },
+            { "id": 11, "filename": "tracker_1.sav" },
+            { "id": 12, "filename": "tracker_2.sav" },
+            { "id": 13, "filename": "tracker_3.sav" },
+            { "id": 14, "filename": "tracker_4.sav" },
+            { "id": 15, "filename": "tracker_5.sav" },
+            { "id": 16, "filename": "tracker_6.sav" },
+            { "id": 17, "filename": "tracker_7.sav" },
+            { "id": 18, "filename": "tracker_8.sav" },
+            { "id": 19, "filename": "tracker_9.sav" }
+        ]
+    }
+}

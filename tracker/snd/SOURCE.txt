@@ -1,0 +1,20 @@
+Where the ported code came from
+================================
+
+keeb-groovebox commit: e737c98 (e737c988c7256c8fa0872039022b4dec6d2b01d6, 2026-10-20)
+  keeb-groovebox/src/drums.c, drums.h      -> snd_drums.c / snd_drums.h   (float, 44.1 kHz -> 48 kHz; sinf -> fast sine)
+  keeb-groovebox/src/bass.c, bass.h        -> snd_bass.c / snd_bass.h     (float; ladder coefficients once per block instead of per sample)
+  keeb-groovebox/src/common.h              -> snd_common.h                (SR 44100 -> 48000; same helpers)
+  keeb-groovebox/dsp/common/fix.h          -> fix.h                       (verbatim)
+  keeb-groovebox/dsp/plate/plate.{h,c}     -> plate.h / plate.c           (verbatim apart from include paths, PRE_STEP 165 -> 180 and PL_SZ_AP2R 4096 -> 8192 for 48 kHz)
+  keeb-groovebox/dsp/chorus/chorus.{h,c}   -> chorus.h / chorus.c         (verbatim apart from include paths)
+  keeb-groovebox/dsp/wavetable/wavetable.* -> wavetable.h / wavetable.c   (WT_BLOCK 128 -> 64, WT_VOICES 12 -> 4, wt_render_voice takes a sample count n; otherwise verbatim)
+  keeb-groovebox/dsp/ref/gen_*_tables.py   -> tools/gen_*_tables.py       (FS 44100 -> 48000, output paths)
+  keeb-groovebox/dsp/ref/gen_wavetables.py -> tools/gen_wavetables.py     (FS 88200 -> 48000, FMAX 30000 -> 22000, output paths)
+  keeb-groovebox/src/synth.c               -> the shape of snd_keys.c     (voice allocation and ADSR; the 2:1 decimator is gone)
+
+
+Generated files (do not edit by hand; rerun the tool):
+  plate_tables.h   <- tools/gen_plate_tables.py
+  chorus_tables.h  <- tools/gen_chorus_tables.py
+  wt_tables.h, data/wavetables.bin, data/wavetables.json <- tools/gen_wavetables.py --no-user  (needs numpy)
