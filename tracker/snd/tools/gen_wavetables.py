@@ -46,7 +46,7 @@ OUT_DIR = os.path.join(ROOT, "data")
 HEADER = os.path.join(ROOT, "wt_tables.h")
 USER_DIR = os.path.join(ROOT, "data", "wavetables")
 
-FS = 48000.0          # Pocket Tracker renders the keys at 48 kHz with no oversampling (the OP-1 used 88.2 kHz and a 2:1 decimator)
+FS = 48000.0          # Pocket Tracker renders the keys at 48 kHz with no oversampling (the original used 88.2 kHz and a 2:1 decimator)
 N = 256               # samples per frame (level 0 holds harmonics 1..127)
 FRAME_LEN = N + 1     # plus the mirror sample
 FRAMES = 32           # frames per table

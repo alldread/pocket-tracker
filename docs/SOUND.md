@@ -38,7 +38,7 @@ takes 172 KB of the 8 MB mixer pool, a kit takes its PCM size.
 
 ## Where it came from
 
-`snd/SOURCE.txt` names the exact commit. In short: the nine drums, the bass, the OP-1 project's
+`snd/SOURCE.txt` names the exact commit. In short: the nine drums, the bass, an earlier project's
 fixed point plate, Juno chorus and wavetable engine, and their table generators were copied from
 my earlier groovebox project and moved from 44.1 kHz to 48 kHz. The
 groovebox's knob grammar carries over: every knob is 0..1 and 0.5 is stock unless the table below says
@@ -138,7 +138,7 @@ here both run once per 64 frame block and the coefficient is interpolated across
 
 ### KEYS: wavetable polysynth (`snd_keys.c` + `wavetable.c`, CPU)
 
-The OP-1 project's fixed point wavetable engine: one table is 32 single cycle frames of 256 samples,
+An earlier project's fixed point wavetable engine: one table is 32 single cycle frames of 256 samples,
 stored at 7 mip levels (fewer harmonics as the pitch rises, so nothing aliases), the frame position
 morphs continuously, a second oscillator detunes up to 40 cents. Four voices, each with an ADSR, summed
 into one resonant lowpass for the track. Six tables in `data/wavetables.bin`: basic (sine, triangle,
@@ -216,7 +216,7 @@ about four ticks. Volume, pan and pitch commands reach the voice through `pt_hal
 
 ### Plate reverb (`plate.c`, CPU, fixed point)
 
-Dattorro's plate from the OP-1 project, mono in and stereo out, fed by the per instrument send knobs.
+Dattorro's plate from an earlier project, mono in and stereo out, fed by the per instrument send knobs.
 Tables regenerated for 48 kHz (`tools/gen_plate_tables.py`); one ring (AP2R) grew from 4096 to 8192
 samples because its line outgrew it at 48 kHz, and the predelay step is 180 samples (3.75 ms). Master
 knobs: verb size (0.2x .. 1x of Dattorro's tank, decay with it), verb tone (damping 500 Hz .. 16 kHz),
@@ -235,7 +235,7 @@ second output, 28 per 48 kHz frame (the plate runs at 24 kHz).
 
 ### Juno chorus (`chorus.c`, CPU, fixed point)
 
-The OP-1 project's Juno-60 chorus in its true stereo form (line A left, line B right). Fed by the bass
+An earlier project's Juno-60 chorus in its true stereo form (line A left, line B right). Fed by the bass
 and keys `chorus` knobs; the dry signal is already on the master so this adds the wet lines. Master
 knobs: chorus mode (I / II / I+II with glides between), chorus depth, chorus tone (4 .. 16 kHz). Tables
 regenerated for 48 kHz.
