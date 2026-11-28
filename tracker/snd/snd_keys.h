@@ -1,5 +1,5 @@
 /*
- * snd_keys.h: the KEYS instrument on the CPU. Four voices of the OP-1 project's wavetable engine
+ * snd_keys.h: the KEYS instrument on the CPU. Four voices of the wavetable engine
  * (fixed point, wavetable.c) rendered straight at 48 kHz, each with its own ADSR, summed and run
  * through one resonant lowpass for the track. Shaped after keeb-groovebox src/synth.c (SOURCE.txt);
  * the groovebox rendered at 88.2 kHz and decimated 2:1, the Pocket skips that: the tables were cut

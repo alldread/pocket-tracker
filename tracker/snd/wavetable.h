@@ -37,7 +37,7 @@
 #include "wt_tables.h"
 
 #define WT_BLOCK 64           /* samples per render call: Pocket Tracker renders at 48 kHz with no oversampling, so one tracker block */
-#define WT_VOICES 4           /* Pocket Tracker: four CPU voices to fit the 2,000 cycle budget (12 on the groovebox, 6 on the OP-1) */
+#define WT_VOICES 4           /* Pocket Tracker: four CPU voices to fit the 2,000 cycle budget (12 on the groovebox) */
 #define WT_LEVEL_Q15 11469    /* 0.35: output level per voice, so six voices and the envelope sum like a stock engine */
 #define WT_UNISON_FADE 2048   /* white 0 .. 2048 fades the second oscillator in */
 #define WT_KEY_NONE 0u            /* an empty morph slot: real keys have bit 31 set, so zeroed memory is empty */

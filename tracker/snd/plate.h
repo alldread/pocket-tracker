@@ -7,9 +7,9 @@
  * -> decay gain -> allpass -> delay. The output is his two channels: 7 taps on the tank each
  * (the port summed the left 7 only until 2026-10-21; plate_process still gives that).
  * Lengths are his, scaled from 29,761 Hz to 48,000 Hz (plate_tables.h, made by
- * tools/gen_plate_tables.py; Pocket Tracker port of the keeb-groovebox / OP-1 block, see SOURCE.txt).
+ * tools/gen_plate_tables.py; Pocket Tracker port of the keeb-groovebox block, see SOURCE.txt).
  *
- * Knobs (the OP-1 passes int16 0..32767; the Spring page we borrow caps blue and green at 16,448
+ * Knobs (the caller passes int16 0..32767; the original page capped blue and green at 16,448
  * and white at 16,384, docs/firmware-map.md 5.):
  *   blue   size:  tank delay lengths 0.2x .. 1.0x of Dattorro's, and the loop decay 0.30 .. 0.85
  *                 with them, so the knob runs from a small bright room to a long plate.
@@ -27,7 +27,7 @@
  * clicking once per sample step as the first build did.
  *
  * Memory: every delay line is a power-of-two ring in one int16 block of PLATE_LINES_SAMPLES
- * samples that the caller supplies (on the OP-1: SDRAM at 0x01E10000, zero-filled at boot by the
+ * samples that the caller supplies (on the original target: a zero filled block set up at boot by the
  * patch; on the host: a static array). One sample counter indexes every line, so a write is
  * line[t & mask] and a read of delay n is line[(t - n) & mask]: no per-line pointers, no wrap
  * tests, and no access can leave the block.
