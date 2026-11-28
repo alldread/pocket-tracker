@@ -3,7 +3,7 @@
  *
  * The Roland Juno-6/60/106 chorus is two bucket-brigade delay lines, one per output channel, each
  * swept between about 1.5 and 5.4 ms by one triangle LFO, the two in opposite phase, each mixed
- * with the dry signal. The OP-1's synth and drum effect slots are mono, so this is the mono sum of
+ * with the dry signal. The original target's effect slots were mono, so this is the mono sum of
  * that: dry + (line A + line B) / 2, A and B swept in opposite phase, which is what a mono recording
  * of a Juno chorus is. Both lines delay the same input, so one ring holds them: it is written once
  * per block and read at two moving positions with linear interpolation.
@@ -14,7 +14,7 @@
  *   II    0.863 Hz, 1.54 .. 5.15 ms
  *   I+II  9.75 Hz,  3.22 .. 3.68 ms (a fast, narrow wobble)
  *
- * Knobs (the OP-1 passes int16 0..32767; the Phone page we borrow scales all four over that range
+ * Knobs (the caller passes int16 0..32767; the original page scaled all four over that range
  * in its own code, docs/firmware-map.md 13.):
  *   blue   mode:  bottom third I, middle third II, top third I+II. The middle half of each third
  *                 is the mode exactly; between them the rate, centre and sweep glide from one mode

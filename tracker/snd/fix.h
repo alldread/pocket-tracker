@@ -86,7 +86,7 @@ static inline int32_t maxi(int32_t a, int32_t b)
     return a > b ? a : b;
 }
 
-/* Pocket port: round half up, no saturation. The OP-1 version rounded ties to even and saturated
+/* Pocket port: round half up, no saturation. The original version rounded ties to even and saturated
  * to match the Blackfin instruction bit for bit; on the RISC-V that was five extra instructions
  * per multiply, and the plate does sixteen a sample. No caller passes k = -32768 (the only product
  * that could reach 32768; the plate's coefficients, the chorus and wavetable blends are all

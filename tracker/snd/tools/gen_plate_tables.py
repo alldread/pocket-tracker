@@ -9,7 +9,7 @@ constant below; the header is committed so the PC build never needs this script.
 
 What it computes:
   - Dattorro's delay lengths (J. Dattorro, "Effect Design Part 1", JAES 1997, Fig. 1 and Table 1,
-    given for 29,761 Hz) scaled to the OP-1's 44,100 Hz, rounded to whole samples
+    given for 29,761 Hz) scaled to the original 44,100 Hz, rounded to whole samples
   - the 14 output tap positions, scaled the same way
   - the LFO excursion (16 samples at 29,761 Hz -> 24)
   - the damping (tone) table: 129 one-pole lowpass coefficients, Q15, for green = 0..128

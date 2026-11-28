@@ -44,7 +44,7 @@
 
 #include "fix.h"
 
-#define PLATE_BLOCK 64 /* samples per plate_process call (the OP-1 engine's block, map 2.) */
+#define PLATE_BLOCK 64 /* samples per plate_process call (the original engine's block) */
 #define PLATE_TAPS 14  /* output taps: Dattorro's left channel (the first 7 in the table) and his right (the other 7), 2026-10-21 */
 
 /* Crossfades of whole-sample delays (see above). */
@@ -127,7 +127,7 @@ void plate_set_knobs(plate_t *p, int32_t blue, int32_t green, int32_t white, int
 /* Process n (at most PLATE_BLOCK) samples: the mono input to a stereo output (Dattorro's left
  * and right tap sets, both through the dry / wet mix). outl may be the input buffer itself. */
 void plate_process_stereo(plate_t *p, const int16_t *in, int16_t *outl, int16_t *outr, int n);
-/* The mono form: in place, the left channel (what the OP-1 block did). */
+/* The mono form: in place, the left channel (what the original block did). */
 void plate_process(plate_t *p, int16_t *buf, int n);
 
 #endif
